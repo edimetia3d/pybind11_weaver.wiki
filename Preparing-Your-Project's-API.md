@@ -26,7 +26,7 @@ If your API adheres to this rule, Pybind11 Weaver will function smoothly. If no 
 
 For example, since C can only have functions, struct, and enum, a C style API will certainly work seamlessly.
 
-If your API utilizes anything related to templates, you may need to refer to a separate page for a more detailed guide. In summary:
+If your API utilizes anything related to templates, you may have to write some custom binding code. In summary:
 
 1. Template functions and Template classes should function in most cases, provided you can specify all possible template instances (specialization and instantiation). Technically, these instances are merely plain classes/functions the compiler generates for you, there's not much difference between them and regular classes/functions, but note that Pybind11 Weaver will generate the binding for these template instances with a mangled name.
 2. Metaprogramming is not supported, and any API utilizing metaprogramming may break the generator itself. Therefore, it's advisable to avoid using metaprogramming in your API.
